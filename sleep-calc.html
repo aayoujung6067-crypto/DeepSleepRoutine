@@ -1,6 +1,137 @@
 <!DOCTYPE html>
 <html lang="ko" data-theme="yellow">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DeepSleep | 수면 계산기</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/sleep-calc.css"></head>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeepSleep | 수면 계산기</title>
+    <script src="script/theme.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/sleep-calc.css" />
+    <script src="script/sleep-calc.js" defer></script>
+</head>
+
 <body>
-<header><a href="index.html" class="logo">DeepSleep <span>대학생 나이트 루틴</span></a><div class="header-right"><nav><a href="index.html">오늘 루틴</a><a href="sleep-calc.html" aria-current="page">수면 계산기</a><a href="situation.html">상황별 루틴</a><a href="record.html">주간 기록</a></nav><div class="theme-switcher" title="창 색상 변경"><button class="theme-btn active" data-set-theme="yellow" aria-label="노랑 테마"></button><button class="theme-btn" data-set-theme="red" aria-label="빨강 테마"></button><button class="theme-btn" data-set-theme="navy" aria-label="남색 테마"></button></div></div></header>
-<main class="container sleep-page"><section class="card"><h2>수면 계산기</h2><p class="sub-desc">목표 수면 시간에 맞춰 취침 및 기상 시간을 계산하세요.</p><section class="panel"><div class="tabs"><button id="wakeMode" aria-pressed="true">일어날 시간으로 계산</button><button id="bedMode" aria-pressed="false">자고 싶은 시간으로 계산</button></div><form id="calc"><label><span id="timeLabel">일어날 시간</span><input id="target" type="time" value="07:00" required></label><label>목표 수면 시간<select id="duration"></select></label><label>잠드는 데 걸리는 시간<select id="latency"><option value="0">고려하지 않음</option><option value="15">15분</option><option value="30">30분</option></select></label><button class="primary" type="submit">계산하기</button></form><div class="result" aria-live="polite"><span id="resultLabel">권장 취침 시간</span><strong id="resultTime">23:30</strong><small id="resultNote">전날 · 목표 수면 7시간 30분</small></div></section><section class="panel"><div class="heading"><h2>수면 기록</h2><button id="toggleRecord" aria-expanded="false">+ 기록 추가</button></div><form id="recordForm" hidden><label>기상 날짜<input id="date" type="date" required></label><label>취침 시간<input id="bed" type="time" value="23:40" required></label><label>기상 시간<input id="wake" type="time" value="07:10" required></label><button class="primary">기록 저장</button></form><div class="stats"><div><small>최근 7일 평균 수면</small><strong id="average">—</strong></div><div><small>최근 7일 기록</small><strong id="count">0일</strong></div></div><div class="table-wrap"><table><thead><tr><th>기상 날짜</th><th>수면 시간대</th><th>총 수면</th><th>관리</th></tr></thead><tbody id="records"></tbody></table></div><p class="hint">자정을 넘는 수면도 자동 계산됩니다. 기록은 이 브라우저에 저장됩니다.</p><p id="notice" role="status"></p></section></section></main><script src="script/theme.js"></script><script src="script/sleep-calc.js"></script></body></html>
+    <header>
+        <a href="index.html" class="logo">DeepSleep <span>대학생 나이트 루틴</span></a>
+
+        <div class="header-right">
+            <nav>
+                <a href="index.html">오늘 루틴</a>
+                <a href="sleep-calc.html" class="active">수면 계산기</a>
+                <a href="situation.html">상황별 루틴</a>
+                <a href="record.html">주간 기록</a>
+            </nav>
+
+            <div class="theme-switcher" title="창 색상 변경">
+                <button class="theme-btn active" data-set-theme="yellow" aria-label="노랑 테마"></button>
+                <button class="theme-btn" data-set-theme="red" aria-label="빨강 테마"></button>
+                <button class="theme-btn" data-set-theme="navy" aria-label="남색 테마"></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container sleep-page">
+        <!-- 1. 수면 시간 계산기 카드 -->
+        <section class="card">
+            <h2>수면 시간 계산기</h2>
+            <p class="sub-desc">목표 수면 시간에 맞춰 가장 개운한 취침·기상 시간을 계산해 보세요.</p>
+
+            <div class="sleep-tabs" role="tablist">
+                <button type="button" class="sleep-tab" id="wakeMode" aria-pressed="true">일어날 시간으로 계산</button>
+                <button type="button" class="sleep-tab" id="bedMode" aria-pressed="false">자고 싶은 시간으로 계산</button>
+            </div>
+
+            <form class="sleep-form" id="calc">
+                <div class="sleep-field">
+                    <label for="target" id="timeLabel">일어날 시간</label>
+                    <input id="target" type="time" value="07:30" required />
+                </div>
+
+                <div class="sleep-field">
+                    <label for="duration">목표 수면 시간</label>
+                    <select id="duration"></select>
+                </div>
+
+                <div class="sleep-field">
+                    <label for="latency">잠드는 데 걸리는 시간</label>
+                    <select id="latency">
+                        <option value="0">고려하지 않음</option>
+                        <option value="15" selected>15분</option>
+                        <option value="30">30분</option>
+                    </select>
+                </div>
+
+                <button class="btn sleep-submit" type="submit">추천 시간 계산하기</button>
+            </form>
+
+            <div class="sleep-result" aria-live="polite">
+                <span class="badge" id="resultLabel">권장 취침 시간</span>
+                <strong class="sleep-result-time" id="resultTime">23:45</strong>
+                <p class="sub-desc" id="resultNote">전날 · 목표 수면 7시간 30분 · 입면 15분 반영</p>
+                <div class="sleep-apply-wrap">
+                    <button type="button" class="btn" id="applyToMainBtn">메인 화면에 적용하기</button>
+                    <span class="status-msg" id="applyNotice"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 수면 기록 카드 -->
+        <section class="card">
+            <div class="sleep-card-head">
+                <div>
+                    <h2>나의 수면 기록</h2>
+                    <p class="sub-desc">자정을 넘는 수면도 자동 계산되며 이 브라우저에 안전하게 저장됩니다.</p>
+                </div>
+                <button type="button" class="btn" id="toggleRecord" aria-expanded="false">+ 기록 추가</button>
+            </div>
+
+            <form class="sleep-record-form" id="recordForm" hidden>
+                <div class="sleep-record-grid">
+                    <div class="sleep-field">
+                        <label for="date">기상 날짜</label>
+                        <input id="date" type="date" required />
+                    </div>
+                    <div class="sleep-field">
+                        <label for="bed">취침 시간</label>
+                        <input id="bed" type="time" value="23:40" required />
+                    </div>
+                    <div class="sleep-field">
+                        <label for="wake">기상 시간</label>
+                        <input id="wake" type="time" value="07:10" required />
+                    </div>
+                </div>
+                <button type="submit" class="btn sleep-submit">수면 기록 저장하기</button>
+            </form>
+
+            <div class="sleep-stats">
+                <div class="sleep-stat-box">
+                    <span class="sub-desc">최근 7일 평균 수면</span>
+                    <strong id="average">—</strong>
+                </div>
+                <div class="sleep-stat-box">
+                    <span class="sub-desc">최근 7일 기록 일수</span>
+                    <strong id="count">0일</strong>
+                </div>
+            </div>
+
+            <div class="sleep-table-wrap">
+                <table class="sleep-table">
+                    <thead>
+                        <tr>
+                            <th>기상 날짜</th>
+                            <th>수면 시간대</th>
+                            <th>총 수면 시간</th>
+                            <th>관리</th>
+                        </tr>
+                    </thead>
+                    <tbody id="records"></tbody>
+                </table>
+            </div>
+
+            <p class="status-msg" id="notice" role="status"></p>
+        </section>
+    </main>
+</body>
+
+</html>

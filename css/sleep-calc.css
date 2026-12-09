@@ -1,23 +1,278 @@
-.sleep-page {--sleep-accent:#856000;--sleep-soft:#fff4cc;max-width:800px;margin-inline:auto}
-[data-theme="red"] .sleep-page{--sleep-accent:#a52e40;--sleep-soft:#ffe6e9}
-[data-theme="navy"] .sleep-page{--sleep-accent:#304b85;--sleep-soft:#e5edff}
-.sleep-page .panel{padding:20px 0;border-top:1px solid #8884;margin-top:20px}
-.sleep-page .tabs,.sleep-page .heading{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px}
-.sleep-page .tabs button{flex:1}
-.sleep-page button,.sleep-page input,.sleep-page select{font:inherit;border:1px solid #8886;border-radius:8px;padding:10px;background:transparent;color:inherit;box-sizing:border-box}
-.sleep-page button{cursor:pointer}
-.sleep-page [aria-pressed="true"],.sleep-page .result{background:var(--sleep-soft);color:var(--sleep-accent)}
-.sleep-page form label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.sleep-page form input,.sleep-page form select{width:48%;min-width:0}
-.sleep-page .primary{width:100%;background:var(--sleep-accent);color:white;font-weight:bold}
-.sleep-page .result{text-align:center;padding:24px;border-radius:12px;margin-top:20px;display:grid;gap:8px}
-.sleep-page .result strong{font-size:48px}
-.sleep-page .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
-.sleep-page .stats div{border:1px solid #8884;padding:12px;border-radius:8px}
-.sleep-page .stats strong{display:block;font-size:20px}
-.sleep-page .table-wrap{overflow:auto}
-.sleep-page table{width:100%;border-collapse:collapse;white-space:nowrap}
-.sleep-page th,.sleep-page td{padding:10px;border-bottom:1px solid #8884;text-align:left}
-.sleep-page .hint{font-size:12px}
-.sleep-page [hidden]{display:none!important}
-@media(max-width:520px){.sleep-page .tabs button{font-size:12px}.sleep-page .panel{padding:12px 0}}
+/* 2번 화면(수면 계산기) 전용 스타일 — 공통 style.css 테마 변수 연동 */
+.sleep-page {
+  --sleep-soft: rgba(217, 155, 38, 0.14);
+  --sleep-border: rgba(133, 96, 0, 0.22);
+  --sleep-accent: #7a5800;
+}
+
+[data-theme="red"] .sleep-page {
+  --sleep-soft: rgba(217, 107, 122, 0.14);
+  --sleep-border: rgba(165, 46, 64, 0.22);
+  --sleep-accent: #962839;
+}
+
+[data-theme="navy"] .sleep-page {
+  --sleep-soft: rgba(240, 191, 84, 0.14);
+  --sleep-border: rgba(240, 191, 84, 0.28);
+  --sleep-accent: #f0bf54;
+}
+
+/* 모드 선택 필(Pill) 탭 */
+.sleep-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--sleep-soft);
+  border: 1px solid var(--sleep-border);
+  margin: 18px 0 22px;
+}
+
+.sleep-tab {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: all 0.2s ease;
+}
+
+.sleep-tab[aria-pressed="true"] {
+  background: var(--surface, #ffffff);
+  color: var(--sleep-accent);
+  opacity: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="navy"] .sleep-tab[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 입력 폼 영역 */
+.sleep-form {
+  display: grid;
+  gap: 12px;
+}
+
+.sleep-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--sleep-border);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+[data-theme="navy"] .sleep-field {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.sleep-field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sleep-field input,
+.sleep-field select {
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--sleep-border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  min-width: 150px;
+}
+
+[data-theme="navy"] .sleep-field input,
+[data-theme="navy"] .sleep-field select {
+  background: #1a2338;
+  color: #f4f6fb;
+}
+
+.sleep-submit {
+  width: 100%;
+  justify-content: center;
+  padding: 12px 18px;
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+/* 계산 결과 카드 */
+.sleep-result {
+  margin-top: 22px;
+  padding: 24px 20px;
+  border-radius: 18px;
+  background: var(--sleep-soft);
+  border: 1px solid var(--sleep-border);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.sleep-result-time {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--sleep-accent);
+  line-height: 1.15;
+}
+
+.sleep-result .sub-desc {
+  margin: 0;
+}
+
+.sleep-apply-wrap {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 수면 기록 섹션 */
+.sleep-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sleep-card-head .sub-desc {
+  margin-bottom: 0;
+}
+
+.sleep-record-form {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--sleep-soft);
+  border: 1px solid var(--sleep-border);
+  display: grid;
+  gap: 12px;
+}
+
+.sleep-record-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.sleep-record-grid .sleep-field {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 10px 12px;
+}
+
+.sleep-record-grid .sleep-field input {
+  min-width: 0;
+  width: 100%;
+}
+
+/* 통계 요약 박스 */
+.sleep-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0 16px;
+}
+
+.sleep-stat-box {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--sleep-soft);
+  border: 1px solid var(--sleep-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sleep-stat-box .sub-desc {
+  margin: 0;
+  font-size: 13px;
+}
+
+.sleep-stat-box strong {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--sleep-accent);
+}
+
+/* 기록 테이블 */
+.sleep-table-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid var(--sleep-border);
+}
+
+.sleep-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.sleep-table th,
+.sleep-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--sleep-border);
+}
+
+.sleep-table th {
+  background: var(--sleep-soft);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.sleep-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sleep-del-btn {
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--sleep-border);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.sleep-del-btn:hover {
+  opacity: 1;
+}
+
+.sleep-page [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .sleep-record-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sleep-field {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sleep-field input,
+  .sleep-field select {
+    width: 100%;
+  }
+}
