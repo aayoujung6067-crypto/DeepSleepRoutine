@@ -100,7 +100,7 @@ nav a {
 nav a:hover { background: var(--card); }
 nav a.active { background: var(--accent); color: var(--accent-text); font-weight: 700; }
 
-.theme-switch {
+.theme-switcher {
   display: flex; gap: 8px; padding: 7px 10px;
   border: 1px solid var(--line); border-radius: 999px;
   background: var(--sub-box);
@@ -111,9 +111,9 @@ nav a.active { background: var(--accent); color: var(--accent-text); font-weight
   transition: transform .15s;
 }
 .theme-btn:hover { transform: scale(1.12); }
-.theme-btn[data-set="yellow"] { background: #e0a028; }
-.theme-btn[data-set="red"]    { background: #c9524a; }
-.theme-btn[data-set="navy"]   { background: #1f2a4a; }
+.theme-btn[data-set-theme="yellow"] { background: #e0a028; }
+.theme-btn[data-set-theme="red"]    { background: #c9524a; }
+.theme-btn[data-set-theme="navy"]   { background: #1f2a4a; }
 .theme-btn.active { border-color: var(--text); box-shadow: 0 0 0 2px var(--header-bg) inset; }
 
 /* ===== 메인 카드 ===== */
