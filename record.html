@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="yellow">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepSleep | 주간 기록</title>
+  <!-- 공통 테마 스크립트: 화면 깜빡임 방지를 위해 head 에서 한 번만 불러옵니다 (두 번 넣으면 오류) -->
+  <script src="script/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- 4번(주간 기록) 전용 스타일: 공통 style.css 뒤에 불러와서 공통 색(테마)을 그대로 씁니다 -->
+  <link rel="stylesheet" href="css/record.css" />
+</head>
+<body>
+  <!-- 공통 상단 헤더 & 테마 변환기 -->
+  <header>
+    <a href="index.html" class="logo">DeepSleep <span>대학생 나이트 루틴</span></a>
+
+    <div class="header-right">
+      <nav>
+        <a href="index.html">오늘 루틴</a>
+        <a href="sleep-calc.html">수면 계산기</a>
+        <a href="situation.html">상황별 루틴</a>
+        <a href="record.html" class="active">주간 기록</a>
+      </nav>
+
+      <div class="theme-switcher" title="창 색상 변경">
+        <button class="theme-btn active" data-set-theme="yellow" aria-label="노랑 테마"></button>
+        <button class="theme-btn" data-set-theme="red" aria-label="빨강 테마"></button>
+        <button class="theme-btn" data-set-theme="navy" aria-label="남색 테마"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 제목 + 주 이동 -->
+    <section class="card">
+      <h2>주간 루틴 달성 기록</h2>
+      <p class="sub-desc">오늘 루틴 페이지에서 <strong>‘오늘 루틴 완료 기록하기’</strong>를 누르면 그날 달성률이 여기에 쌓여요.</p>
+
+      <div class="rec-weeknav">
+        <button type="button" class="btn rec-navbtn" id="prevWeek">‹ 이전 주</button>
+        <div class="rec-range">
+          <strong id="rangeText">-</strong>
+          <span class="badge" id="rangeTag">이번 주</span>
+        </div>
+        <button type="button" class="btn rec-navbtn" id="nextWeek">다음 주 ›</button>
+      </div>
+    </section>
+
+    <div class="rec-grid">
+      <!-- 왼쪽: 요약 / 응원 / 이동 버튼 -->
+      <div class="rec-col">
+        <section class="card">
+          <h2>이번 주 요약</h2>
+          <div class="rec-summary">
+            <div class="rec-ring" id="ring" role="img" aria-label="주간 달성률">
+              <div class="rec-ring-inner">
+                <strong id="ringPct">0%</strong>
+                <span>주간 달성률</span>
+              </div>
+            </div>
+            <dl class="rec-stats">
+              <div><dt>달성한 날</dt><dd id="statDays">0 / 7일</dd></div>
+              <div><dt>평균 루틴 완료율</dt><dd id="statAvg">-</dd></div>
+              <div><dt>주간 목표</dt><dd id="statGoal">-</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>이번 주 응원</h2>
+          <p class="rec-cheer" id="cheerText">-</p>
+          <span class="badge rec-badge" id="badge" hidden>🌙 주간 목표 달성 뱃지</span>
+          <div class="rec-actions">
+            <a href="index.html" class="btn">오늘 루틴 하러 가기</a>
+            <a href="situation.html" class="btn rec-btn-ghost">상황별 루틴 보기</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- 오른쪽: 월~일 달성 여부 / 선택한 날 -->
+      <div class="rec-col">
+        <section class="card">
+          <h2>월~일 달성 여부</h2>
+          <p class="sub-desc">루틴 완료율이 <span id="achieveText">80</span>% 이상이면 ‘달성’이에요. 날짜를 누르면 자세히 볼 수 있어요.</p>
+          <div class="rec-days" id="weekGrid"></div>
+          <div class="rec-legend">
+            <span><i class="rec-dot ok"></i>달성</span>
+            <span><i class="rec-dot miss"></i>미달성</span>
+            <span><i class="rec-dot none"></i>기록 없음</span>
+            <span><i class="rec-dot dashed"></i>예시 데이터</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>선택한 날</h2>
+          <p class="rec-detail-title" id="detailTitle">-</p>
+          <p class="sub-desc" id="detailSub">-</p>
+          <div class="progress-bar rec-detail-bar"><div class="progress-fill" id="detailFill"></div></div>
+        </section>
+      </div>
+    </div>
+
+    <p class="rec-note">※ 기록이 없는 최근 날짜는 시연용 예시 데이터(점선)로 채워져 있어요. 루틴 내용은 참고용 생활 습관 안내이며 의학적 조언이 아닙니다.</p>
+  </main>
+
+  <!-- 4번 화면 전용 스크립트 -->
+  <script src="script/record.js"></script>
+</body>
+</html>
