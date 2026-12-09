@@ -20,6 +20,20 @@ document.addEventListener("DOMContentLoaded", () => {
     targetSleepTimeEl.textContent = savedTargetTime;
   }
 
+  function getTodayKey() {
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  function getCurrentPercent() {
+    const total = routines.length;
+    const completed = routines.filter((r) => r.done).length;
+    return total === 0 ? 0 : Math.round((completed / total) * 100);
+  }
+
   function saveRoutines() {
     localStorage.setItem("somnia_routines", JSON.stringify(routines));
   }
@@ -27,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateProgress() {
     const total = routines.length;
     const completed = routines.filter((r) => r.done).length;
-    const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+    const percent = getCurrentPercent();
 
     progressTextEl.textContent = `${percent}% (${completed}/${total})`;
     progressFillEl.style.width = `${percent}%`;
@@ -90,14 +104,19 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("completeDayBtn").addEventListener("click", () => {
-    const total = routines.length;
-    const completed = routines.filter((r) => r.done).length;
-    const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+    const percent = getCurrentPercent();
+    const today = getTodayKey();
 
-    const today = new Date().toISOString().slice(0, 10);
-    const records = JSON.parse(localStorage.getItem("somnia_records")) || {};
+    let records = {};
+    try {
+      records = JSON.parse(localStorage.getItem("somnia_records")) || {};
+    } catch (e) {
+      records = {};
+    }
+
     records[today] = percent;
     localStorage.setItem("somnia_records", JSON.stringify(records));
+    saveRoutines();
 
     saveMessageEl.textContent = `✓ ${today} 달성률(${percent}%)이 주간 기록에 저장되었어요!`;
   });
